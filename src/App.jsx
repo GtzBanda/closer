@@ -254,6 +254,109 @@ const resources = [
       "https://www.epcounty.com/269/General-Assistance",
     visual: "money",
   },
+
+  {
+    name: "Temple Mount Sinai",
+    category: "Faith-Based Organizations",
+    zip: "79902",
+    description:
+      "A long-standing Reform Jewish congregation in the Mission Hills North area offering in-person and streamed Friday evening and Saturday morning services, community programs, and events.",
+    phone: "(915) 532-5959",
+    address: "4408 N Stanton St, El Paso, TX 79902",
+    hours:
+      "Monday–Thursday: 9:00 AM–6:00 PM. Friday: 9:00 AM–12:00 PM. Saturday–Sunday: Closed.",
+    services: [
+      "Reform Jewish congregation",
+      "Worship services",
+      "Community programs",
+      "Community events",
+    ],
+    website: "https://www.templemountsinai.com/",
+    visual: "support",
+  },
+
+  {
+    name: "The Islamic Center of El Paso",
+    category: "Faith-Based Organizations",
+    zip: "79912",
+    description:
+      "Established in the 1980s as a rented house in downtown El Paso, the Islamic Center moved to its current location on Paragon Lane in 2004. It serves the local Muslim community with congregational prayer and religious activities.",
+    phone: "(915) 581-7729",
+    fax: "(915) 587-7729",
+    email: ["admin@icelpaso.org", "icepemail2@gmail.com"],
+    address: "143 Paragon Lane, El Paso, TX 79912",
+    hours:
+      "Office: Monday–Friday, 9:00 AM–2:00 PM. Mosque: Open during congregational prayer times; closes at 10:30 PM.",
+    services: [
+      "Congregational prayers",
+      "Islamic worship",
+      "Religious activities",
+      "Community gathering",
+    ],
+    website: "https://icelpaso.org/",
+    visual: "support",
+  },
+
+  {
+    name: "Vino Nuevo – Campus East",
+    category: "Faith-Based Organizations",
+    zip: "79907",
+    description:
+      "A church in East El Paso where individuals and families can experience faith, connect with a community, and participate in worship services and activities for all ages.",
+    phone: "(915) 850-0200",
+    email: "info@vinonuevo.com",
+    address: "988 Kessler Dr, El Paso, TX 79907",
+    hours:
+      "Sunday services: 9:30 AM, 11:00 AM, and 12:30 PM.",
+    services: [
+      "Christian worship services",
+      "Small groups",
+      "Family activities",
+      "Online services",
+    ],
+    website: "https://www.vinonuevo.com/campus-east/",
+    visual: "support",
+  },
+
+  {
+    name: "Dios Es Bueno EP",
+    category: "Faith-Based Organizations",
+    zip: "79907",
+    description:
+      "A Christian church in El Paso offering worship services, prayer gatherings, and opportunities for individuals and families to connect through faith.",
+    phone: "(915) 706-4706",
+    address: "900 Kastrin St, El Paso, TX 79907",
+    hours:
+      "Prayer: Monday at 7:00 PM. Midweek service: Wednesday at 7:00 PM. Sunday services: 10:00 AM and 12:00 PM. Online services available.",
+    services: [
+      "Christian worship services",
+      "Prayer gatherings",
+      "Midweek services",
+      "Online services",
+    ],
+    website: "https://www.diosesbuenoep.com/",
+    visual: "support",
+  },
+
+  {
+    name: "Our Lady of Sorrows Catholic Church",
+    category: "Faith-Based Organizations",
+    zip: "79915",
+    description:
+      "A Catholic church located in El Paso that provides a place for worship, prayer, and fellowship for individuals and families in the community.",
+    phone: "(915) 433-8694",
+    address: "7712 S Rosedale St, El Paso, TX 79915",
+    hours:
+      "Tuesday–Friday: 9:00 AM–6:00 PM. Sunday: 9:30 AM–12:00 PM. Monday and Saturday: Closed.",
+    services: [
+      "Catholic worship",
+      "Prayer",
+      "Sunday services",
+      "Community fellowship",
+    ],
+    website: "",
+    visual: "support",
+  },
 ];
 
 const categories = [
@@ -265,6 +368,7 @@ const categories = [
   { name: "Financial Assistance", icon: "money" },
   { name: "Employment", icon: "work" },
   { name: "Other Resources", icon: "support" },
+  { name: "Faith-Based Organizations", icon: "support" },
 ];
 
 function CategoryIcon({ type }) {
@@ -486,548 +590,538 @@ function App() {
         <div className="hero-glow"></div>
 
       </section>
+            {/* CATEGORIES */}
+            <section className="categories section" id="resources">
 
-      {/* CATEGORIES */}
-      <section className="categories section" id="resources">
+<div className="section-inner">
 
-        <div className="section-inner">
+  <div className="section-intro">
 
-          <div className="section-intro">
+    <div>
 
-            <div>
+      <p className="section-label">
+        EXPLORE RESOURCES
+      </p>
 
-              <p className="section-label">
-                EXPLORE RESOURCES
-              </p>
+      <h2>
+        How can we help?
+      </h2>
 
-              <h2>
-                How can we help?
-              </h2>
+    </div>
 
-            </div>
+    <p className="section-supporting">
+      Choose a category to find organizations that can
+      help with everyday needs and difficult situations.
+    </p>
 
-            <p className="section-supporting">
-              Choose a category to find organizations that can
-              help with everyday needs and difficult situations.
-            </p>
+  </div>
 
-          </div>
+  <div className="category-grid">
 
-          <div className="category-grid">
+    {categories.map((category) => (
 
-            {categories.map((category) => (
-
-              <button
-                key={category.name}
-                className={`category-card ${
-                  selectedCategory === category.name
-                    ? "active"
-                    : ""
-                }`}
-                onClick={() =>
-                  handleCategory(category.name)
-                }
-              >
-
-                <div className="category-icon">
-                  <CategoryIcon type={category.icon} />
-                </div>
-
-                <div>
-
-                  <span>
-                    {category.name}
-                  </span>
-
-                  <small>
-                    {category.name === "All Resources"
-                      ? "Browse everything"
-                      : "View local options"}
-                  </small>
-
-                </div>
-
-                <div className="category-arrow">
-                  ↗
-                </div>
-
-              </button>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* RESOURCE RESULTS */}
-      <section
-        className="results section"
-        id="resource-results"
+      <button
+        key={category.name}
+        className={`category-card ${
+          selectedCategory === category.name
+            ? "active"
+            : ""
+        }`}
+        onClick={() =>
+          handleCategory(category.name)
+        }
       >
 
-        <div className="section-inner">
-
-          <div className="results-heading">
-
-            <div>
-
-              <p className="section-label">
-                LOCAL RESOURCES
-              </p>
-
-              <h2>
-                {searchPerformed
-                  ? `${filteredResources.length} ${
-                      filteredResources.length === 1
-                        ? "Resource"
-                        : "Resources"
-                    } Found`
-                  : "Start Here"}
-              </h2>
-
-              <p className="results-description">
-                {searchPerformed
-                  ? "These organizations may be able to help with your needs."
-                  : "Browse trusted local organizations and community services."}
-              </p>
-
-            </div>
-
-            {searchPerformed && (
-              <button
-                className="clear-button"
-                onClick={clearSearch}
-              >
-                Clear Search
-              </button>
-            )}
-
-          </div>
-
-          {filteredResources.length > 0 ? (
-
-            <div className="resource-grid">
-
-              {filteredResources.map((resource) => (
-
-                <article
-                  className="resource-card"
-                  key={`${resource.name}-${resource.category}`}
-                >
-
-                  <ResourceVisual
-                    type={resource.visual}
-                  />
-
-                  <div className="resource-content">
-
-                    <div className="resource-top">
-
-                      <span className="resource-category">
-                        {resource.category}
-                      </span>
-
-                      <span className="resource-zip">
-                        ZIP {resource.zip}
-                      </span>
-
-                    </div>
-
-                    <h3>
-                      {resource.name}
-                    </h3>
-
-                    <p>
-                      {resource.description}
-                    </p>
-
-                    <div className="resource-tags">
-
-                      {resource.services
-                        .slice(0, 2)
-                        .map((service) => (
-                          <span key={service}>
-                            {service}
-                          </span>
-                        ))}
-
-                    </div>
-
-                    <div className="resource-bottom">
-
-                      <a
-                        href={`tel:${resource.phone.replace(
-                          /\D/g,
-                          ""
-                        )}`}
-                      >
-                        {resource.phone}
-                      </a>
-
-                      <button
-                        onClick={() =>
-                          setSelectedResource(resource)
-                        }
-                      >
-                        View Details
-                        <span>→</span>
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                </article>
-
-              ))}
-
-            </div>
-
-          ) : (
-
-            <div className="empty-state">
-
-              <div className="empty-icon">
-                <CategoryIcon type="all" />
-              </div>
-
-              <h3>
-                No resources found
-              </h3>
-
-              <p>
-                We couldn't find a matching resource.
-                Try another ZIP code or browse all categories.
-              </p>
-
-              <button onClick={clearSearch}>
-                Reset Search
-              </button>
-
-            </div>
-
-          )}
-
+        <div className="category-icon">
+          <CategoryIcon type={category.icon} />
         </div>
 
-      </section>
-
-      {/* ABOUT */}
-      <section
-        className="about section"
-        id="about"
-      >
-
-        <div className="about-inner">
-
-          <div className="about-text">
-
-            <p className="section-label">
-              WHY CLOSER
-            </p>
-
-            <h2>
-              Finding help
-              <br />
-              shouldn't feel
-              <br />
-              complicated.
-            </h2>
-
-            <p>
-              Closer brings local community resources together
-              in one simple place, making it easier to understand
-              where to go when you need support.
-            </p>
-
-          </div>
-
-          <div className="about-points">
-
-            <div className="about-point">
-
-              <div className="about-number">
-                01
-              </div>
-
-              <div>
-                <strong>
-                  Simple
-                </strong>
-
-                <span>
-                  Easy to search and understand
-                </span>
-              </div>
-
-            </div>
-
-            <div className="about-point">
-
-              <div className="about-number">
-                02
-              </div>
-
-              <div>
-                <strong>
-                  Local
-                </strong>
-
-                <span>
-                  Focused specifically on El Paso
-                </span>
-              </div>
-
-            </div>
-
-            <div className="about-point">
-
-              <div className="about-number">
-                03
-              </div>
-
-              <div>
-                <strong>
-                  Accessible
-                </strong>
-
-                <span>
-                  Clear information without unnecessary steps
-                </span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* GET HELP */}
-      <section
-        className="help section"
-        id="help"
-      >
-
-        <div className="help-inner">
-
-          <div>
-
-            <p className="section-label">
-              NEED SUPPORT?
-            </p>
-
-            <h2>
-              Start with your ZIP code.
-            </h2>
-
-            <p>
-              Search local organizations by area or browse
-              the categories above to find a place to start.
-            </p>
-
-          </div>
-
-          <a
-            href="#home"
-            className="help-button"
-          >
-            Find Local Help
-            <span>→</span>
-          </a>
-
-        </div>
-
-      </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-
-        <div className="footer-inner">
-
-          <div className="footer-logo">
-
-            <img
-              src={logoPath}
-              alt="Closer logo"
-            />
-
-            <span>
-              Closer
-            </span>
-
-          </div>
-
-          <p>
-            Local resources. Real support. A stronger community.
-          </p>
+        <div>
 
           <span>
-            © 2026 Closer
+            {category.name}
           </span>
+
+          <small>
+            {category.name === "All Resources"
+              ? "Browse everything"
+              : "View local options"}
+          </small>
 
         </div>
 
-      </footer>
+        <div className="category-arrow">
+          ↗
+        </div>
 
+      </button>
+
+    ))}
+
+  </div>
+
+</div>
+
+</section>
+
+{/* RESOURCE RESULTS */}
+<section
+className="results section"
+id="resource-results"
+>
+
+<div className="section-inner">
+
+  <div className="results-heading">
+
+    <div>
+
+      <p className="section-label">
+        LOCAL RESOURCES
+      </p>
+
+      <h2>
+        {searchPerformed
+          ? `${filteredResources.length} ${
+              filteredResources.length === 1
+                ? "Resource"
+                : "Resources"
+            } Found`
+          : "Start Here"}
+      </h2>
+
+      <p className="results-description">
+        {searchPerformed
+          ? "These organizations may be able to help with your needs."
+          : "Browse trusted local organizations and community services."}
+      </p>
+
+    </div>
+
+    {searchPerformed && (
+      <button
+        className="clear-button"
+        onClick={clearSearch}
+      >
+        Clear Search
+      </button>
+    )}
+
+  </div>
+
+  {filteredResources.length > 0 ? (
+
+    <div className="resource-grid">
+
+      {filteredResources.map((resource) => (
+
+        <article
+          className="resource-card"
+          key={`${resource.name}-${resource.category}`}
+        >
+
+          <ResourceVisual
+            type={resource.visual}
+          />
+
+          <div className="resource-content">
+
+            <div className="resource-top">
+
+              <span className="resource-category">
+                {resource.category}
+              </span>
+
+              <span className="resource-zip">
+                ZIP {resource.zip}
+              </span>
+
+            </div>
+
+            <h3>
+              {resource.name}
+            </h3>
+
+            <p>
+              {resource.description}
+            </p>
+
+            <div className="resource-tags">
+
+              {resource.services
+                .slice(0, 2)
+                .map((service) => (
+                  <span key={service}>
+                    {service}
+                  </span>
+                ))}
+
+            </div>
+
+            <div className="resource-bottom">
+
+              <a
+                href={`tel:${resource.phone.replace(
+                  /\D/g,
+                  ""
+                )}`}
+              >
+                {resource.phone}
+              </a>
+
+              <button
+                onClick={() =>
+                  setSelectedResource(resource)
+                }
+              >
+                View Details
+                <span>→</span>
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      ))}
+
+    </div>
+
+  ) : (
+
+    <div className="empty-state">
+
+      <div className="empty-icon">
+        <CategoryIcon type="all" />
+      </div>
+
+      <h3>
+        No resources found
+      </h3>
+
+      <p>
+        We couldn't find a matching resource.
+        Try another ZIP code or browse all categories.
+      </p>
+
+      <button onClick={clearSearch}>
+        Reset Search
+      </button>
+
+    </div>
+
+  )}
+
+</div>
+
+</section>
+
+{/* ABOUT */}
+<section
+className="about section"
+id="about"
+>
+
+<div className="about-inner">
+
+  <div className="about-text">
+
+    <p className="section-label">
+      WHY CLOSER
+    </p>
+
+    <h2>
+      Finding help
+      <br />
+      shouldn't feel
+      <br />
+      complicated.
+    </h2>
+
+    <p>
+      Closer brings local community resources together
+      in one simple place, making it easier to understand
+      where to go when you need support.
+    </p>
+
+  </div>
+
+  <div className="about-points">
+
+    <div className="about-point">
+
+      <div className="about-number">
+        01
+      </div>
+
+      <div>
+        <strong>
+          Simple
+        </strong>
+
+        <span>
+          Easy to search and understand
+        </span>
+      </div>
+
+    </div>
+
+    <div className="about-point">
+
+      <div className="about-number">
+        02
+      </div>
+
+      <div>
+        <strong>
+          Local
+        </strong>
+
+        <span>
+          Focused specifically on El Paso
+        </span>
+      </div>
+
+    </div>
+
+    <div className="about-point">
+
+      <div className="about-number">
+        03
+      </div>
+
+      <div>
+        <strong>
+          Accessible
+        </strong>
+
+        <span>
+          Clear information without unnecessary steps
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+{/* GET HELP */}
+<section
+className="help section"
+id="help"
+>
+
+<div className="help-inner">
+
+  <div>
+
+    <p className="section-label">
+      NEED SUPPORT?
+    </p>
+
+    <h2>
+      Start with your ZIP code.
+    </h2>
+
+    <p>
+      Search local organizations by area or browse
+      the categories above to find a place to start.
+    </p>
+
+  </div>
+
+  <a
+    href="#home"
+    className="help-button"
+  >
+    Find Local Help
+    <span>→</span>
+  </a>
+
+</div>
+
+</section>
+
+{/* FOOTER */}
+<footer className="footer">
+
+<div className="footer-inner">
+
+  <div className="footer-logo">
+
+    <img
+      src={logoPath}
+      alt="Closer logo"
+    />
+
+    <span>
+      Closer
+    </span>
+
+  </div>
+
+  <p>
+    Local resources. Real support. A stronger community.
+  </p>
+
+  <span>
+    © 2026 Closer
+  </span>
+
+</div>
+
+</footer>
       {/* RESOURCE DETAILS MODAL */}
       {selectedResource && (
 
-        <div
-          className="modal-overlay"
-          onClick={() =>
-            setSelectedResource(null)
-          }
-        >
+<div
+  className="modal-overlay"
+  onClick={() =>
+    setSelectedResource(null)
+  }
+>
 
-          <div
-            className="resource-modal"
-            onClick={(e) =>
-              e.stopPropagation()
-            }
-          >
+  <div
+    className="resource-modal"
+    onClick={(e) =>
+      e.stopPropagation()
+    }
+  >
 
-            <button
-              className="modal-close"
-              onClick={() =>
-                setSelectedResource(null)
-              }
-              aria-label="Close details"
-            >
-              ×
-            </button>
+    <button
+      className="modal-close"
+      onClick={() =>
+        setSelectedResource(null)
+      }
+      aria-label="Close details"
+    >
+      ×
+    </button>
 
-            <ResourceVisual
-              type={selectedResource.visual}
-            />
+    <ResourceVisual
+      type={selectedResource.visual}
+    />
 
-            <div className="modal-content">
+    <div className="modal-content">
 
-              <div className="resource-top">
+      <div className="resource-top">
 
-                <span className="resource-category">
-                  {selectedResource.category}
-                </span>
+        <span className="resource-category">
+          {selectedResource.category}
+        </span>
 
-                <span className="resource-zip">
-                  ZIP {selectedResource.zip}
-                </span>
+        <span className="resource-zip">
+          ZIP {selectedResource.zip}
+        </span>
 
-              </div>
+      </div>
 
-              <h2>
-                {selectedResource.name}
-              </h2>
+      <h2>
+        {selectedResource.name}
+      </h2>
 
-              {selectedResource.urgent && (
+      {selectedResource.urgent && (
 
-                <div className="urgent-notice">
+        <div className="urgent-notice">
 
-                  <strong>
-                    24/7 Crisis Support
-                  </strong>
+          <strong>
+            24/7 Crisis Support
+          </strong>
 
-                  <span>
-                    Call the crisis hotline if you
-                    need immediate support.
-                  </span>
-
-                </div>
-
-              )}
-
-              <p className="modal-description">
-                {selectedResource.description}
-              </p>
-
-              <div className="detail-list">
-
-                <div className="detail-item">
-
-                  <span>
-                    PHONE
-                  </span>
-
-                  <a
-                    href={`tel:${selectedResource.phone.replace(
-                      /\D/g,
-                      ""
-                    )}`}
-                  >
-                    {selectedResource.phone}
-                  </a>
-
-                </div>
-
-                <div className="detail-item">
-
-                  <span>
-                    ADDRESS
-                  </span>
-
-                  <p>
-                    {selectedResource.address}
-                  </p>
-
-                </div>
-
-                <div className="detail-item">
-
-                  <span>
-                    HOURS
-                  </span>
-
-                  <p>
-                    {selectedResource.hours}
-                  </p>
-
-                </div>
-
-                <div className="detail-item">
-
-                  <span>
-                    SERVICES
-                  </span>
-
-                  <div className="service-list">
-
-                    {selectedResource.services.map(
-                      (service) => (
-                        <span key={service}>
-                          {service}
-                        </span>
-                      )
-                    )}
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              <a
-                className="website-button"
-                href={selectedResource.website}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit Organization Website
-                <span>↗</span>
-              </a>
-
-            </div>
-
-          </div>
+          <span>
+            Call the crisis hotline if you
+            need immediate support.
+          </span>
 
         </div>
 
       )}
 
+      <p className="modal-description">
+        {selectedResource.description}
+      </p>
+
+      <div className="detail-list">
+
+        <div className="detail-item">
+          <span>PHONE</span>
+          <a
+            href={`tel:${selectedResource.phone.replace(/\D/g, "")}`}
+          >
+            {selectedResource.phone}
+          </a>
+        </div>
+
+        {selectedResource.fax && (
+          <div className="detail-item">
+            <span>FAX</span>
+            <p>{selectedResource.fax}</p>
+          </div>
+        )}
+
+        <div className="detail-item">
+          <span>ADDRESS</span>
+          <p>{selectedResource.address}</p>
+        </div>
+
+        <div className="detail-item">
+          <span>HOURS</span>
+          <p>{selectedResource.hours}</p>
+        </div>
+
+        {selectedResource.email && (
+          <div className="detail-item">
+            <span>EMAIL</span>
+            <div className="service-list">
+              {(Array.isArray(selectedResource.email)
+                ? selectedResource.email
+                : [selectedResource.email]
+              ).map((email) => (
+                <a key={email} href={`mailto:${email}`}>
+                  {email}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="detail-item">
+          <span>SERVICES</span>
+          <div className="service-list">
+            {selectedResource.services.map((service) => (
+              <span key={service}>{service}</span>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      {selectedResource.website && (
+        <a
+          className="website-button"
+          href={selectedResource.website}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Organization Website
+          <span>↗</span>
+        </a>
+      )}
+
     </div>
-  );
+
+  </div>
+
+</div>
+
+)}
+
+</div>
+);
 }
 
 export default App;
